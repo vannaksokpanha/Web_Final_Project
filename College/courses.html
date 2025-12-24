@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses - EduFlow Campus</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .course-progress-bar {
+            height: 6px;
+            border-radius: 3px;
+        }
+        
+        .course-card {
+            transition: all 0.3s ease;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .module-item:hover {
+            background-color: #f8fafc;
+        }
+        
+        /* Custom colors for different course types */
+        .cpp-gradient {
+            background: linear-gradient(135deg, #004482 0%, #0056b3 100%);
+        }
+        
+        .web-gradient {
+            background: linear-gradient(135deg, #E44D26 0%, #F16529 100%);
+        }
+        
+        .robotics-gradient {
+            background: linear-gradient(135deg, #00A86B 0%, #00C853 100%);
+        }
+        
+        .ai-gradient {
+            background: linear-gradient(135deg, #8B5CF6 0%, #A78BFA 100%);
+        }
+        
+        .data-gradient {
+            background: linear-gradient(135deg, #0EA5E9 0%, #38BDF8 100%);
+        }
+        
+        .mobile-gradient {
+            background: linear-gradient(135deg, #10B981 0%, #34D399 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+    <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <div class="w-72 bg-white border-r border-gray-200 flex flex-col">
+            <!-- LOGO Image -->
+            <img 
+                src="https://cdn.marvel.com/content/2x/005smp_com_mas_mob_03_3.jpg" 
+                alt="LOGO" 
+                class="w-full h-40 object-cover"
+            >
+
+            <!-- Logo Section -->
+            <div class="p-6 border-b border-gray-200">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-700 font-semibold text-lg">
+                        EF
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-semibold text-gray-900">EduFlow Campus</h1>
+                        <p class="text-sm text-gray-500 mt-1">Calm • Playful • Smart</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Section -->
+            <div class="p-6 border-b border-gray-200">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-700 font-semibold text-lg">
+                        P
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-semibold text-gray-900">Panha</h1>
+                        <p class="text-sm text-gray-500 mt-1">Student</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation - Only navigation links changed -->
+            <div class="flex-1 p-4">
+                <nav class="flex flex-col gap-2">
+                    <a href="index.html" class="flex items-center gap-3 w-full px-4 py-3 text-gray-600 rounded-lg font-medium text-left transition-all hover:bg-blue-50 hover:text-blue-700">
+                        <i class="fas fa-home w-5 text-lg"></i>
+                        <span>Home</span>
+                    </a>
+                    <button class="flex items-center gap-3 w-full px-4 py-3 bg-blue-50 text-blue-700 rounded-lg font-medium text-left">
+                        <i class="fas fa-book w-5 text-lg"></i>
+                        <span>Courses</span>
+                    </button>
+                    <a href="exercise.html" class="flex items-center gap-3 w-full px-4 py-3 text-gray-600 rounded-lg font-medium text-left transition-all hover:bg-blue-50 hover:text-blue-700">
+                        <i class="fas fa-dumbbell w-5 text-lg"></i>
+                        <span>Exercises</span>
+                    </a>
+                    <a href="library.html" class="flex items-center gap-3 w-full px-4 py-3 text-gray-600 rounded-lg font-medium text-left transition-all hover:bg-blue-50 hover:text-blue-700">
+                        <i class="fas fa-book-open w-5 text-lg"></i>
+                        <span>Library</span>
+                    </a>
+                    <a href="#" class="flex items-center gap-3 w-full px-4 py-3 text-gray-600 rounded-lg font-medium text-left transition-all hover:bg-blue-50 hover:text-blue-700">
+                        <i class="fas fa-cog w-5 text-lg"></i>
+                        <span>Settings</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 overflow-y-auto px-8">
+            <!-- Header -->
+            <div class="py-8 border-b border-gray-200">
+                <div class="flex flex-col lg:flex-row items-start lg:items-center gap-6">
+                    <!-- Greeting Section -->
+                    <div class="lg:w-1/3">
+                        <h1 class="text-2xl md:text-3xl font-bold text-gray-900 mb-2">Available Courses</h1>
+                    </div>
+                    
+                    <!-- Long Search Bar -->
+                    <div class="flex-1 lg:mx-8">
+                        <div class="relative">
+                            <i class="fas fa-search absolute left-5 top-1/2 transform -translate-y-1/2 text-gray-400 z-10"></i>
+                            <input 
+                                type="text" 
+                                placeholder="Search for courses, instructors, topics..."
+                                class="w-full pl-12 pr-5 py-4 border border-gray-300 rounded-full bg-gray-50 focus:bg-white focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200 transition-all duration-200"
+                            >
+                        </div>
+                    </div>
+                    
+                    <!-- Notification and Profile -->
+                    <div class="flex items-center gap-5">
+                        <div class="relative w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center cursor-pointer">
+                            <i class="fas fa-bell text-gray-600"></i>
+                            <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs w-4 h-4 rounded-full flex items-center justify-center">3</span>
+                        </div>
+                        <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center text-blue-700 font-semibold">
+                            P
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course Categories Filter -->
+            <div class="my-8">
+                <div class="flex flex-wrap gap-3 mb-6">
+                    <button class="px-5 py-2 bg-blue-600 text-white rounded-full font-medium hover:bg-blue-700 transition-colors">
+                        All Courses
+                    </button>
+                    <button class="px-5 py-2 bg-gray-100 text-gray-700 rounded-full font-medium hover:bg-gray-200 transition-colors">
+                        Programming
+                    </button>
+                    <button class="px-5 py-2 bg-gray-100 text-gray-700 rounded-full font-medium hover:bg-gray-200 transition-colors">
+                        Design
+                    </button>
+                    <button class="px-5 py-2 bg-gray-100 text-gray-700 rounded-full font-medium hover:bg-gray-200 transition-colors">
+                        Robotics
+                    </button>
+                    <button class="px-5 py-2 bg-gray-100 text-gray-700 rounded-full font-medium hover:bg-gray-200 transition-colors">
+                        AI/ML
+                    </button>
+                    <button class="px-5 py-2 bg-gray-100 text-gray-700 rounded-full font-medium hover:bg-gray-200 transition-colors">
+                        Beginner
+                    </button>
+                    <button class="px-5 py-2 bg-gray-100 text-gray-700 rounded-full font-medium hover:bg-gray-200 transition-colors">
+                        Advanced
+                    </button>
+                </div>
+                
+                <!-- Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-white rounded-xl p-5 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm">Active Courses</p>
+                                <h3 class="text-2xl font-bold text-gray-900 mt-1">4</h3>
+                            </div>
+                            <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600">
+                                <i class="fas fa-play-circle text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl p-5 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm">Completed</p>
+                                <h3 class="text-2xl font-bold text-gray-900 mt-1">12</h3>
+                            </div>
+                            <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center text-green-600">
+                                <i class="fas fa-check-circle text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl p-5 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm">Avg. Progress</p>
+                                <h3 class="text-2xl font-bold text-gray-900 mt-1">78%</h3>
+                            </div>
+                            <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center text-purple-600">
+                                <i class="fas fa-chart-line text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Courses -->
+            <div class="mb-10">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-gray-900">Featured Courses</h2>
+                    <button class="text-blue-600 font-medium hover:text-blue-700 flex items-center gap-2">
+                        <span>View All</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- C++ Course Card -->
+                    <div class="course-card bg-white rounded-xl shadow-sm overflow-hidden border border-gray-200">
+                        <div class="cpp-gradient h-40 relative">
+                            <div class="absolute top-4 left-4">
+                                <span class="bg-white/90 text-blue-800 text-xs font-semibold px-3 py-1 rounded-full">PROGRAMMING</span>
+                            </div>
+                            <div class="absolute top-4 right-4">
+                                <span class="bg-white/90 text-gray-700 text-xs font-semibold px-3 py-1 rounded-full">ADVANCED</span>
+                            </div>
+                            <div class="absolute bottom-4 left-4">
+                                <div class="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
+                                    <i class="fas fa-cogs text-white text-2xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-900">C++ Programming Mastery</h3>
+                                    <p class="text-gray-500 text-sm mt-1">From basics to advanced concepts</p>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-yellow-400">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                    </div>
+                                    <p class="text-gray-500 text-xs mt-1">4.7 (1.2k reviews)</p>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <div class="flex justify-between text-sm text-gray-600 mb-1">
+                                    <span>Progress</span>
+                                    <span>65%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full course-progress-bar">
+                                    <div class="bg-blue-600 course-progress-bar" style="width: 65%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center gap-4 text-sm text-gray-600">
+                                    <div class="flex items-center gap-1">
+                                        <i class="fas fa-video"></i>
+                                        <span>24 Lessons</span>
+                                    </div>
+                                    <div class="flex items-center gap-1">
+                                        <i class="fas fa-clock"></i>
+                                        <span>42 hours</span>
+                                    </div>
+                                </div>
+                                <button class="bg-blue-600 text-white px-5 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                                    Continue
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Web Design Course Card -->
+                    <div class="course-card bg-white rounded-xl shadow-sm overflow-hidden border border-gray-200">
+                        <div class="web-gradient h-40 relative">
+                            <div class="absolute top-4 left-4">
+                                <span class="bg-white/90 text-orange-800 text-xs font-semibold px-3 py-1 rounded-full">DESIGN</span>
+                            </div>
+                            <div class="absolute top-4 right-4">
+                                <span class="bg-white/90 text-gray-700 text-xs font-semibold px-3 py-1 rounded-full">INTERMEDIATE</span>
+                            </div>
+                            <div class="absolute bottom-4 left-4">
+                                <div class="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
+                                    <i class="fab fa-html5 text-white text-2xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-900">Modern Web Design</h3>
+                                    <p class="text-gray-500 text-sm mt-1">HTML5, CSS3, JavaScript & Responsive Design</p>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-yellow-400">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <p class="text-gray-500 text-xs mt-1">5.0 (890 reviews)</p>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <div class="flex justify-between text-sm text-gray-600 mb-1">
+                                    <span>Progress</span>
+                                    <span>40%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full course-progress-bar">
+                                    <div class="bg-orange-500 course-progress-bar" style="width: 40%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center gap-4 text-sm text-gray-600">
+                                    <div class="flex items-center gap-1">
+                                        <i class="fas fa-video"></i>
+                                        <span>18 Lessons</span>
+                                    </div>
+                                    <div class="flex items-center gap-1">
+                                        <i class="fas fa-clock"></i>
+                                        <span>36 hours</span>
+                                    </div>
+                                </div>
+                                <button class="bg-orange-500 text-white px-5 py-2 rounded-lg font-medium hover:bg-orange-600 transition-colors">
+                                    Continue
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Robotics Course Card -->
+                    <div class="course-card bg-white rounded-xl shadow-sm overflow-hidden border border-gray-200">
+                        <div class="robotics-gradient h-40 relative">
+                            <div class="absolute top-4 left-4">
+                                <span class="bg-white/90 text-green-800 text-xs font-semibold px-3 py-1 rounded-full">ROBOTICS</span>
+                            </div>
+                            <div class="absolute top-4 right-4">
+                                <span class="bg-white/90 text-gray-700 text-xs font-semibold px-3 py-1 rounded-full">ADVANCED</span>
+                            </div>
+                            <div class="absolute bottom-4 left-4">
+                                <div class="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
+                                    <i class="fas fa-robot text-white text-2xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-900">Robotics & Automation</h3>
+                                    <p class="text-gray-500 text-sm mt-1">AI-powered robotics systems</p>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-yellow-400">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <p class="text-gray-500 text-xs mt-1">5.0 (650 reviews)</p>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <div class="flex justify-between text-sm text-gray-600 mb-1">
+                                    <span>Progress</span>
+                                    <span>30%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full course-progress-bar">
+                                    <div class="bg-green-600 course-progress-bar" style="width: 30%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center gap-4 text-sm text-gray-600">
+                                    <div class="flex items-center gap-1">
+                                        <i class="fas fa-video"></i>
+                                        <span>32 Lessons</span>
+                                    </div>
+                                    <div class="flex items-center gap-1">
+                                        <i class="fas fa-clock"></i>
+                                        <span>64 hours</span>
+                                    </div>
+                                </div>
+                                <button class="bg-green-600 text-white px-5 py-2 rounded-lg font-medium hover:bg-green-700 transition-colors">
+                                    Continue
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- All Courses Section -->
+            <div class="mb-10">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">All Courses</h2>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Course Module Detailed View -->
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-16 h-16 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 text-2xl">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900">C++ Programming Mastery</h3>
+                                <p class="text-gray-500">Dr. Sarah Johnson • Updated 2 weeks ago</p>
+                            </div>
+                            <div class="ml-auto">
+                                <div class="text-right">
+                                    <p class="text-sm text-gray-500">Next Lesson:</p>
+                                    <p class="font-semibold">Object-Oriented Programming</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <h4 class="font-semibold text-gray-900 mb-3">Course Modules</h4>
+                            <div class="space-y-3">
+                                <div class="module-item p-4 bg-gray-50 rounded-lg border border-gray-200">
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600">
+                                                <i class="fas fa-play"></i>
+                                            </div>
+                                            <div>
+                                                <p class="font-medium">1. Introduction to C++</p>
+                                                <p class="text-sm text-gray-500">Basics, syntax, and setup</p>
+                                            </div>
+                                        </div>
+                                        <span class="text-green-600 font-semibold">✓ Completed</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="module-item p-4 bg-gray-50 rounded-lg border border-gray-200">
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600">
+                                                <i class="fas fa-play"></i>
+                                            </div>
+                                            <div>
+                                                <p class="font-medium">2. Data Types & Variables</p>
+                                                <p class="text-sm text-gray-500">Understanding C++ types</p>
+                                            </div>
+                                        </div>
+                                        <span class="text-green-600 font-semibold">✓ Completed</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="module-item p-4 bg-blue-50 rounded-lg border border-blue-200">
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white">
+                                                <i class="fas fa-play"></i>
+                                            </div>
+                                            <div>
+                                                <p class="font-medium">3. Object-Oriented Programming</p>
+                                                <p class="text-sm text-gray-500">Classes, objects, inheritance</p>
+                                            </div>
+                                        </div>
+                                        <span class="text-blue-600 font-semibold">Current</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="module-item p-4 bg-gray-50 rounded-lg border border-gray-200">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-8 h-8 bg-gray-200 rounded-lg flex items-center justify-center text-gray-400">
+                                            <i class="fas fa-lock"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-medium">4. Advanced C++ Concepts</p>
+                                            <p class="text-sm text-gray-500">Templates, STL, exceptions</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-4">
+                            <button class="flex-1 bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors flex items-center justify-center gap-2">
+                                <i class="fas fa-play"></i>
+                                <span>Continue Learning</span>
+                            </button>
+                            <button class="px-5 py-3 border border-gray-300 rounded-lg font-medium hover:bg-gray-50 transition-colors">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Additional Courses List -->
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-6">More Courses You Might Like</h3>
+                        
+                        <div class="space-y-4">
+                            <!-- AI Course -->
+                            <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors cursor-pointer">
+                                <div class="w-12 h-12 ai-gradient rounded-xl flex items-center justify-center text-white">
+                                    <i class="fas fa-brain"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-gray-900">AI & Machine Learning</h4>
+                                    <p class="text-sm text-gray-500">Neural networks, deep learning</p>
+                                </div>
+                                <button class="text-purple-600 hover:text-purple-700">
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                            
+                            <!-- Data Science Course -->
+                            <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors cursor-pointer">
+                                <div class="w-12 h-12 data-gradient rounded-xl flex items-center justify-center text-white">
+                                    <i class="fas fa-chart-bar"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-gray-900">Data Science with Python</h4>
+                                    <p class="text-sm text-gray-500">Data analysis & visualization</p>
+                                </div>
+                                <button class="text-blue-600 hover:text-blue-700">
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                            
+                            <!-- Mobile Dev Course -->
+                            <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors cursor-pointer">
+                                <div class="w-12 h-12 mobile-gradient rounded-xl flex items-center justify-center text-white">
+                                    <i class="fas fa-mobile-alt"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-gray-900">Mobile App Development</h4>
+                                    <p class="text-sm text-gray-500">React Native & Flutter</p>
+                                </div>
+                                <button class="text-green-600 hover:text-green-700">
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                            
+                            <!-- Cybersecurity Course -->
+                            <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors cursor-pointer">
+                                <div class="w-12 h-12 bg-red-500 rounded-xl flex items-center justify-center text-white">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-gray-900">Cybersecurity Fundamentals</h4>
+                                    <p class="text-sm text-gray-500">Network security & ethical hacking</p>
+                                </div>
+                                <button class="text-red-600 hover:text-red-700">
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 pt-6 border-t border-gray-200">
+                            <button class="w-full py-3 border border-gray-300 rounded-lg font-medium hover:bg-gray-50 transition-colors flex items-center justify-center gap-2">
+                                <i class="fas fa-plus"></i>
+                                <span>Browse More Courses</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upcoming Deadlines -->
+            <div class="mb-10">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Upcoming Deadlines</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-xl shadow-sm p-6 border-l-4 border-blue-500">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600">
+                                <i class="fas fa-file-code"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-gray-900">C++ Assignment</h3>
+                                <p class="text-sm text-gray-500">OOP Implementation</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2 text-sm text-gray-600">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>Due: Dec 20, 2024</span>
+                            </div>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">3 days left</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-sm p-6 border-l-4 border-orange-500">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center text-orange-600">
+                                <i class="fab fa-html5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-gray-900">Web Design Project</h3>
+                                <p class="text-sm text-gray-500">Responsive Portfolio</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2 text-sm text-gray-600">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>Due: Dec 25, 2024</span>
+                            </div>
+                            <span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-sm font-medium">1 week left</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-sm p-6 border-l-4 border-green-500">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center text-green-600">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-gray-900">Robotics Quiz</h3>
+                                <p class="text-sm text-gray-500">Sensors & Actuators</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2 text-sm text-gray-600">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>Due: Jan 5, 2025</span>
+                            </div>
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">2 weeks left</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library - EduFlow Campus</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        .library-card {
+            transition: all 0.3s ease;
+        }
+        .library-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .book-gradient {
+            background: linear-gradient(135deg, #2563EB, #3B82F6);
+        }
+        .pdf-gradient {
+            background: linear-gradient(135deg, #DC2626, #EF4444);
+        }
+        .video-gradient {
+            background: linear-gradient(135deg, #16A34A, #22C55E);
+        }
+        .exercise-gradient {
+            background: linear-gradient(135deg, #7C3AED, #A78BFA);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800 font-sans">
+<div class="flex min-h-screen">
+
+    <!-- ================= SIDEBAR ================= -->
+    <div class="w-72 bg-white border-r border-gray-200 flex flex-col">
+
+        <!-- Logo Image -->
+        <img src="https://cdn.marvel.com/content/2x/005smp_com_mas_mob_03_3.jpg"
+             class="w-full h-40 object-cover" alt="Logo">
+
+        <!-- App Info -->
+        <div class="p-6 border-b border-gray-200">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-700 font-semibold">
+                    EF
+                </div>
+                <div>
+                    <h1 class="text-lg font-semibold text-gray-900">EduFlow Campus</h1>
+                    <p class="text-sm text-gray-500 mt-1">Calm • Playful • Smart</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile -->
+        <div class="p-6 border-b border-gray-200">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-700 font-semibold">
+                    P
+                </div>
+                <div>
+                    <h1 class="text-lg font-semibold text-gray-900">Panha</h1>
+                    <p class="text-sm text-gray-500 mt-1">Student</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation (EXACT MATCH) -->
+        <div class="flex-1 p-4">
+            <nav class="flex flex-col gap-2">
+
+                <a href="index.html"
+                   class="flex items-center gap-3 w-full px-4 py-3 text-gray-600 rounded-lg font-medium text-left transition-all hover:bg-blue-50 hover:text-blue-700">
+                    <i class="fas fa-home w-5 text-lg"></i>
+                    <span>Home</span>
+                </a>
+
+                <a href="courses.html"
+                   class="flex items-center gap-3 w-full px-4 py-3 text-gray-600 rounded-lg font-medium text-left transition-all hover:bg-blue-50 hover:text-blue-700">
+                    <i class="fas fa-book w-5 text-lg"></i>
+                    <span>Courses</span>
+                </a>
+
+                <a href="exercise.html"
+                   class="flex items-center gap-3 w-full px-4 py-3 text-gray-600 rounded-lg font-medium text-left transition-all hover:bg-blue-50 hover:text-blue-700">
+                    <i class="fas fa-dumbbell w-5 text-lg"></i>
+                    <span>Exercises</span>
+                </a>
+
+                <!-- ACTIVE -->
+                <a href="library.html"
+                   class="flex items-center gap-3 w-full px-4 py-3 bg-blue-50 text-blue-700 rounded-lg font-medium text-left">
+                    <i class="fas fa-book-open w-5 text-lg"></i>
+                    <span>Library</span>
+                </a>
+
+                <button
+                    class="flex items-center gap-3 w-full px-4 py-3 text-gray-600 rounded-lg font-medium text-left transition-all hover:bg-blue-50 hover:text-blue-700">
+                    <i class="fas fa-cog w-5 text-lg"></i>
+                    <span>Settings</span>
+                </button>
+
+            </nav>
+        </div>
+    </div>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <div class="flex-1 px-8 overflow-y-auto">
+
+        <!-- Header -->
+        <div class="py-8 border-b border-gray-200">
+            <div class="flex flex-col lg:flex-row items-center gap-6">
+                <h1 class="text-3xl font-bold text-gray-900">Library</h1>
+
+                <div class="flex-1">
+                    <div class="relative">
+                        <i class="fas fa-search absolute left-5 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                        <input type="text"
+                               placeholder="Search books, PDFs, videos..."
+                               class="w-full pl-12 pr-5 py-4 border border-gray-300 rounded-full bg-gray-50 focus:bg-white focus:ring-2 focus:ring-blue-200">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Library Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 my-10">
+
+            <!-- Book -->
+            <div class="library-card bg-white rounded-xl shadow-sm overflow-hidden">
+                <div class="book-gradient h-32 flex items-center justify-center">
+                    <i class="fas fa-book text-white text-4xl"></i>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-lg font-bold">Web Development Book</h3>
+                    <p class="text-sm text-gray-500 mt-2">HTML, CSS, JavaScript basics</p>
+                    <button class="mt-4 w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700">
+                        Read
+                    </button>
+                </div>
+            </div>
+
+            <!-- PDF -->
+            <div class="library-card bg-white rounded-xl shadow-sm overflow-hidden">
+                <div class="pdf-gradient h-32 flex items-center justify-center">
+                    <i class="fas fa-file-pdf text-white text-4xl"></i>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-lg font-bold">C++ Notes</h3>
+                    <p class="text-sm text-gray-500 mt-2">OOP & STL reference</p>
+                    <button class="mt-4 w-full bg-red-600 text-white py-2 rounded-lg hover:bg-red-700">
+                        Download
+                    </button>
+                </div>
+            </div>
+
+            <!-- Video -->
+            <div class="library-card bg-white rounded-xl shadow-sm overflow-hidden">
+                <div class="video-gradient h-32 flex items-center justify-center">
+                    <i class="fas fa-video text-white text-4xl"></i>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-lg font-bold">JavaScript Tutorials</h3>
+                    <p class="text-sm text-gray-500 mt-2">Beginner to advanced</p>
+                    <button class="mt-4 w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700">
+                        Watch
+                    </button>
+                </div>
+            </div>
+
+            <!-- Exercise -->
+            <div class="library-card bg-white rounded-xl shadow-sm overflow-hidden">
+                <div class="exercise-gradient h-32 flex items-center justify-center">
+                    <i class="fas fa-brain text-white text-4xl"></i>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-lg font-bold">Practice Problems</h3>
+                    <p class="text-sm text-gray-500 mt-2">Logic & coding</p>
+                    <a href="exercise.html"
+                       class="block text-center mt-4 w-full bg-purple-600 text-white py-2 rounded-lg hover:bg-purple-700">
+                        Practice
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+</body>
+</html>

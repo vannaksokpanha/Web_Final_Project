@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduFlow Campus</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .circle-progress {
+            background: conic-gradient(#3b82f6 0deg 280deg, #e5e7eb 280deg 360deg);
+        }
+        
+        /* Responsive sidebar behavior */
+        .sidebar {
+            transition: all 0.3s ease;
+        }
+        
+        /* Mobile menu toggle */
+        .mobile-menu-btn {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                left: -100%;
+                top: 0;
+                height: 100vh;
+                z-index: 50;
+                overflow-y: auto;
+                box-shadow: 5px 0 15px rgba(0, 0, 0, 0.1);
+            }
+            
+            .sidebar.active {
+                left: 0;
+            }
+            
+            .mobile-menu-btn {
+                display: flex;
+            }
+            
+            .overlay {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0, 0, 0, 0.5);
+                z-index: 40;
+            }
+            
+            .overlay.active {
+                display: block;
+            }
+        }
+        
+        /* For the circular search bar */
+        .search-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+        
+        /* Custom responsive adjustments */
+        @media (max-width: 640px) {
+            .logo-image {
+                height: 100px;
+            }
+            
+            .progress-circle {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .progress-circle-inner {
+                width: 90px;
+                height: 90px;
+            }
+        }
+        
+        /* Tablet adjustments */
+        @media (min-width: 641px) and (max-width: 1024px) {
+            .logo-image {
+                height: 120px;
+            }
+        }
+        
+        /* Ensure cards stack properly on mobile */
+        @media (max-width: 900px) {
+            .nav-menu-responsive {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-700 font-sans">
+    <!-- Mobile Menu Toggle -->
+    <div class="mobile-menu-btn fixed top-4 left-4 z-50 w-10 h-10 bg-white rounded-lg shadow-md flex items-center justify-center cursor-pointer lg:hidden" id="menuToggle">
+        <i class="fas fa-bars text-gray-700"></i>
+    </div>
+    
+    <!-- Overlay for mobile menu -->
+    <div class="overlay" id="menuOverlay"></div>
+    
+    <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <div class="sidebar w-72 bg-white border-r border-gray-200 flex flex-col" id="sidebar">
+            <!-- LOGO Image -->
+            <img 
+                src="https://cdn.marvel.com/content/2x/005smp_com_mas_mob_03_3.jpg" 
+                alt="LOGO" 
+                class="logo-image w-full h-40 object-cover"
+            >
+
+            <!-- Logo Section -->
+            <div class="p-4 md:p-6 border-b border-gray-200">
+                <div class="flex items-center gap-4">
+                    <!-- Blue Icon Box -->
+                    <div class="w-10 h-10 md:w-12 md:h-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-700 font-semibold text-lg">
+                        EF
+                    </div>
+
+                    <!-- Text -->
+                    <div>
+                        <h1 class="text-lg font-semibold text-gray-900">EduFlow Campus</h1>
+                        <p class="text-sm text-gray-500 mt-1">Calm • Playful • Smart</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Section -->
+            <div class="p-4 md:p-6 border-b border-gray-200">
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 md:w-12 md:h-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-700 font-semibold text-lg">
+                        P
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-semibold text-gray-900">Panha</h1>
+                        <p class="text-sm text-gray-500 mt-1">Student</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation -->
+            <div class="flex-1 p-4">
+                <nav class="flex flex-col gap-2">
+                    <button class="flex items-center gap-3 w-full px-4 py-3 bg-blue-50 text-blue-700 rounded-lg font-medium text-left">
+                        <i class="fas fa-home w-5 text-lg"></i>
+                        <span>Home</span>
+                    </button>
+                    <!-- Changed to link -->
+                    <a href="courses.html" class="flex items-center gap-3 w-full px-4 py-3 text-gray-600 rounded-lg font-medium text-left transition-all hover:bg-blue-50 hover:text-blue-700">
+                        <i class="fas fa-book w-5 text-lg"></i>
+                        <span>Courses</span>
+                    </a>
+                    <a href="exercise.html" class="flex items-center gap-3 w-full px-4 py-3 text-gray-600 rounded-lg font-medium text-left transition-all hover:bg-blue-50 hover:text-blue-700">
+                        <i class="fas fa-dumbbell w-5 text-lg"></i>
+                        <span>Exercises</span>
+                    </a>
+                    <a href="library.html" class="flex items-center gap-3 w-full px-4 py-3 text-gray-600 rounded-lg font-medium text-left transition-all hover:bg-blue-50 hover:text-blue-700">
+                        <i class="fas fa-book-open w-5 text-lg"></i>
+                        <span>Library</span>
+                    </a>
+                    <button class="flex items-center gap-3 w-full px-4 py-3 text-gray-600 rounded-lg font-medium text-left transition-all hover:bg-blue-50 hover:text-blue-700">
+                        <i class="fas fa-cog w-5 text-lg"></i>
+                        <span>Settings</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 overflow-y-auto px-4 md:px-6 lg:px-8 w-full">
+            <!-- Header - Reorganized layout -->
+            <div class="py-6 md:py-8 border-b border-gray-200">
+                <div class="flex flex-col lg:flex-row items-start lg:items-center gap-4 md:gap-6">
+                    <!-- Greeting Section -->
+                    <div class="lg:w-1/3">
+                        <h1 class="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900 mb-2">Hello, Panha</h1>
+                        <p class="text-gray-600 text-sm md:text-base">Today: Learn something new</p>
+                    </div>
+                    
+                    <!-- Long Search Bar in the middle -->
+                    <div class="flex-1 lg:mx-8 w-full mt-4 lg:mt-0">
+                        <div class="relative">
+                            <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 z-10"></i>
+                            <input 
+                                type="text" 
+                                placeholder="Search courses, payments, exercises..."
+                                class="search-input w-full pl-11 md:pl-12 pr-4 md:pr-5 py-3 md:py-4 border border-gray-300 rounded-full bg-gray-50 focus:bg-white focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200 transition-all duration-200"
+                            >
+                        </div>
+                    </div>
+                    
+                    <!-- Notification and Profile Section -->
+                    <div class="flex items-center gap-4 mt-4 lg:mt-0">
+                        <div class="relative w-8 h-8 md:w-10 md:h-10 bg-gray-100 rounded-lg flex items-center justify-center cursor-pointer">
+                            <i class="fas fa-bell text-gray-600 text-sm md:text-base"></i>
+                            <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs w-4 h-4 rounded-full flex items-center justify-center">3</span>
+                        </div>
+                        <div class="w-8 h-8 md:w-10 md:h-10 bg-blue-100 rounded-lg flex items-center justify-center text-blue-700 font-semibold">
+                            P
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5 my-6 md:my-8">
+                <a href="courses.html" class="bg-white rounded-xl p-4 md:p-6 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-200 cursor-pointer">
+                    <div class="w-10 h-10 md:w-14 md:h-14 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 text-xl md:text-2xl mb-3 md:mb-4">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <h3 class="text-base md:text-lg font-semibold text-gray-900 mb-1 md:mb-2">Active Course</h3>
+                    <p class="text-gray-600 text-xs md:text-sm">Continue learning</p>
+                </a>
+                <a href="exercise.html" class="bg-white rounded-xl p-4 md:p-6 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-200 cursor-pointer">
+                    <div class="w-10 h-10 md:w-14 md:h-14 bg-green-100 rounded-xl flex items-center justify-center text-green-600 text-xl md:text-2xl mb-3 md:mb-4">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="text-base md:text-lg font-semibold text-gray-900 mb-1 md:mb-2">Quick Exercises</h3>
+                    <p class="text-gray-600 text-xs md:text-sm">Practice now</p>
+                </a>
+                <div class="bg-white rounded-xl p-4 md:p-6 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-200 cursor-pointer">
+                    <div class="w-10 h-10 md:w-14 md:h-14 bg-purple-100 rounded-xl flex items-center justify-center text-purple-600 text-xl md:text-2xl mb-3 md:mb-4">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <h3 class="text-base md:text-lg font-semibold text-gray-900 mb-1 md:mb-2">Start Quiz</h3>
+                    <p class="text-gray-600 text-xs md:text-sm">Test your knowledge</p>
+                </div>
+                <div class="bg-white rounded-xl p-4 md:p-6 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-200 cursor-pointer">
+                    <div class="w-10 h-10 md:w-14 md:h-14 bg-orange-100 rounded-xl flex items-center justify-center text-orange-600 text-xl md:text-2xl mb-3 md:mb-4">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="text-base md:text-lg font-semibold text-gray-900 mb-1 md:mb-2">Progress Report</h3>
+                    <p class="text-gray-600 text-xs md:text-sm">View your stats</p>
+                </div>
+            </div>
+
+            <!-- Courses Section -->
+            <div class="mb-6 md:mb-8">
+                <div class="flex justify-between items-center mb-4 md:mb-6">
+                    <h2 class="text-xl md:text-2xl font-bold text-gray-900">Courses</h2>
+                    <a href="courses.html" class="text-blue-600 hover:text-blue-800 text-sm md:text-base">View All</a>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-5">
+                    <a href="courses.html" class="bg-white rounded-xl p-4 md:p-6 shadow-sm flex gap-4 md:gap-5 hover:-translate-y-1 transition-all duration-200">
+                        <div class="w-12 h-12 md:w-16 md:h-16 bg-red-100 rounded-xl flex items-center justify-center text-red-600 text-2xl md:text-3xl">
+                            <i class="fab fa-html5"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-lg md:text-xl font-semibold text-gray-900 mb-1 md:mb-2">Intro to Web</h3>
+                            <p class="text-gray-600 text-xs md:text-sm mb-3 md:mb-4">HTML, CSS, JS Basics</p>
+                            <div class="flex items-center gap-2 md:gap-3">
+                                <div class="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                    <div class="h-full bg-blue-500 rounded-full" style="width: 65%"></div>
+                                </div>
+                                <span class="text-gray-600 text-xs md:text-sm whitespace-nowrap">65% Complete</span>
+                            </div>
+                        </div>
+                    </a>
+                    
+                    <a href="courses.html" class="bg-white rounded-xl p-4 md:p-6 shadow-sm flex gap-4 md:gap-5 hover:-translate-y-1 transition-all duration-200">
+                        <div class="w-12 h-12 md:w-16 md:h-16 bg-yellow-100 rounded-xl flex items-center justify-center text-yellow-600 text-2xl md:text-3xl">
+                            <i class="fas fa-pen-fancy"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-lg md:text-xl font-semibold text-gray-900 mb-1 md:mb-2">English Writing</h3>
+                            <p class="text-gray-600 text-xs md:text-sm mb-3 md:mb-4">Advanced writing techniques</p>
+                            <div class="flex items-center gap-2 md:gap-3">
+                                <div class="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                    <div class="h-full bg-blue-500 rounded-full" style="width: 40%"></div>
+                                </div>
+                                <span class="text-gray-600 text-xs md:text-sm whitespace-nowrap">40% Complete</span>
+                            </div>
+                        </div>
+                    </a>
+                    
+                    <a href="courses.html" class="bg-white rounded-xl p-4 md:p-6 shadow-sm flex gap-4 md:gap-5 hover:-translate-y-1 transition-all duration-200">
+                        <div class="w-12 h-12 md:w-16 md:h-16 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 text-2xl md:text-3xl">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-lg md:text-xl font-semibold text-gray-900 mb-1 md:mb-2">Calculus 1</h3>
+                            <p class="text-gray-600 text-xs md:text-sm mb-3 md:mb-4">Limits, derivatives</p>
+                            <div class="flex items-center gap-2 md:gap-3">
+                                <div class="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                    <div class="h-full bg-blue-500 rounded-full" style="width: 30%"></div>
+                                </div>
+                                <span class="text-gray-600 text-xs md:text-sm whitespace-nowrap">30% Complete</span>
+                            </div>
+                        </div>
+                    </a>
+                    
+                    <a href="courses.html" class="bg-white rounded-xl p-4 md:p-6 shadow-sm flex gap-4 md:gap-5 hover:-translate-y-1 transition-all duration-200">
+                        <div class="w-12 h-12 md:w-16 md:h-16 bg-green-100 rounded-xl flex items-center justify-center text-green-600 text-2xl md:text-3xl">
+                            <i class="fas fa-atom"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-lg md:text-xl font-semibold text-gray-900 mb-1 md:mb-2">Physics 101</h3>
+                            <p class="text-gray-600 text-xs md:text-sm mb-3 md:mb-4">Mechanics & motion</p>
+                            <div class="flex items-center gap-2 md:gap-3">
+                                <div class="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                    <div class="h-full bg-blue-500 rounded-full" style="width: 80%"></div>
+                                </div>
+                                <span class="text-gray-600 text-xs md:text-sm whitespace-nowrap">80% Complete</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Progress & Quick Links -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8 mb-8">
+                <div class="bg-white rounded-xl p-5 md:p-6 shadow-sm">
+                    <h2 class="text-xl md:text-2xl font-bold text-gray-900 mb-4 md:mb-6">Your Progress</h2>
+                    <div class="flex flex-col sm:flex-row items-center gap-6 md:gap-8">
+                        <div class="relative progress-circle w-32 h-32 md:w-36 md:h-36 rounded-full circle-progress flex items-center justify-center">
+                            <div class="absolute progress-circle-inner w-24 h-24 md:w-28 md:h-28 bg-white rounded-full"></div>
+                            <span class="text-xl md:text-2xl font-bold text-gray-900 z-10">78%</span>
+                            <p class="absolute bottom-[-1.5rem] md:bottom-[-2rem] text-gray-600 z-10 text-sm md:text-base">Overall</p>
+                        </div>
+                        <div class="space-y-4 md:space-y-5 mt-4 sm:mt-0">
+                            <div>
+                                <h4 class="text-gray-600 font-semibold mb-1 text-sm md:text-base">Completed</h4>
+                                <p class="text-lg md:text-xl font-bold text-gray-900">12 Courses</p>
+                            </div>
+                            <div>
+                                <h4 class="text-gray-600 font-semibold mb-1 text-sm md:text-base">In Progress</h4>
+                                <p class="text-lg md:text-xl font-bold text-gray-900">4 Courses</p>
+                            </div>
+                            <div>
+                                <h4 class="text-gray-600 font-semibold mb-1 text-sm md:text-base">Avg. Score</h4>
+                                <p class="text-lg md:text-xl font-bold text-gray-900">86%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl p-5 md:p-6 shadow-sm">
+                    <h2 class="text-xl md:text-2xl font-bold text-gray-900 mb-4 md:mb-6">Quick Links</h2>
+                    <div class="space-y-3">
+                        <a href="exercises.html" class="flex items-center gap-3 w-full px-3 md:px-4 py-3 bg-gray-50 text-gray-700 rounded-lg font-medium text-left transition-all hover:bg-blue-50 hover:text-blue-700 text-sm md:text-base">
+                            <i class="fas fa-play text-base md:text-lg w-5 md:w-6"></i>
+                            <span>Start Practice</span>
+                        </a>
+                        <button class="flex items-center gap-3 w-full px-3 md:px-4 py-3 bg-gray-50 text-gray-700 rounded-lg font-medium text-left transition-all hover:bg-blue-50 hover:text-blue-700 text-sm md:text-base">
+                            <i class="fas fa-download text-base md:text-lg w-5 md:w-6"></i>
+                            <span>Download Materials</span>
+                        </button>
+                        <button class="flex items-center gap-3 w-full px-3 md:px-4 py-3 bg-gray-50 text-gray-700 rounded-lg font-medium text-left transition-all hover:bg-blue-50 hover:text-blue-700 text-sm md:text-base">
+                            <i class="fas fa-calendar-alt text-base md:text-lg w-5 md:w-6"></i>
+                            <span>View Schedule</span>
+                        </button>
+                        <button class="flex items-center gap-3 w-full px-3 md:px-4 py-3 bg-gray-50 text-gray-700 rounded-lg font-medium text-left transition-all hover:bg-blue-50 hover:text-blue-700 text-sm md:text-base">
+                            <i class="fas fa-comments text-base md:text-lg w-5 md:w-6"></i>
+                            <span>Ask Questions</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
